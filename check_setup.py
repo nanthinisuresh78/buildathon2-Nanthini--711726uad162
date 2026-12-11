@@ -156,7 +156,7 @@ if shutil.which("git"):
             if owner.lower() == KIT_OWNER.lower() and name.lower() == KIT_REPO:
                 bad("This is the ORIGINAL kit, not your own fork. Your work would not be saved to your GitHub.",
                     "Ask your AI tutor: Fix my fork  (fork the kit, then point this folder at your fork)")
-            elif not re.fullmatch(r"buildathon2-[a-z-]+-(\d{6}[a-z]{3}\d{3}|faculty|trainer)", name.lower()):
+            elif not re.fullmatch(r"buildathon2-[a-z-]+-([a-z0-9]*\d[a-z0-9]*|faculty|trainer)", name.lower()):
                 bad(f"Your fork is called '{name}'. It must be buildathon2-name-regno (e.g. buildathon2-priya-711726ucs101).",
                     "Ask your AI tutor: Fix my fork  (rename it on GitHub, then update this folder)")
             else:
